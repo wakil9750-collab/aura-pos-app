@@ -1,0 +1,16 @@
+{
+  "name": "Aura POS — كاشير ونقاط بيع",
+  "short_name": "Aura POS",
+  "description": "كاشير سريع، أصناف ومخزون، أوردرات وتقفيل يومي — وضع مطاعم ووضع محلات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f8",
+  "theme_color": "#12121a",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
