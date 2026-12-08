@@ -112,8 +112,9 @@
     function add(hour, mins, picks, method, table) {
       var lines = picks.map(function (pk) {
         var prod = s.products.find(function (x) { return x.name === pk[0]; });
+        if (!prod) return null;
         return { pid: prod.id, name: prod.name, price: prod.price, qty: pk[1], cost: prod.cost };
-      });
+      }).filter(Boolean);
       var sub = lines.reduce(function (a, l) { return a + l.price * l.qty; }, 0);
       var d = new Date(); d.setHours(hour, mins, 0, 0);
       no++;
@@ -123,7 +124,7 @@
         table: table || null, cashierId: 'u_owner', status: 'paid'
       });
     }
-    var r = s.businessType === 'restaurant';
+    var r = s.business && s.business.type === 'restaurant';
     if (r) {
       add(9, 20, [['قهوة تركي', 2], ['كرواسون', 1]], 'cash', '3');
       add(10, 5, [['كابتشينو', 2], ['تشيز كيك', 1]], 'card', '5');
