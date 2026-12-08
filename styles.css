@@ -121,7 +121,7 @@ h1,h2,h3,p{margin:0}
 .empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:14px}
 
 /* login */
-.gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:28px 20px calc(28px + var(--safe-b));background:var(--dark);color:#fff}
+.gate{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 20px calc(28px + var(--safe-b));background:var(--dark);color:#fff}
 .gate .logo-lg{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--brand),#a855f7);display:grid;place-items:center;font-weight:800;font-size:26px;margin-bottom:16px}
 .gate h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
 .gate p.sub{color:#9aa0b4;font-size:13.5px;margin-top:6px}
