@@ -715,7 +715,10 @@
       case 'pin': doPin(t.getAttribute('data-k')); break;
       case 'pin-del': ui.pin = ui.pin.slice(0, -1); render(); break;
       case 'pin-clear': ui.pin = ''; ui.loginErr = ''; render(); break;
-      case 'pick-type': ui.setup.type = t.getAttribute('data-type'); render(); break;
+      case 'pick-type':
+        var nmEl = document.getElementById('biz-name');
+        if (nmEl) ui.setup.name = nmEl.value;
+        ui.setup.type = t.getAttribute('data-type'); render(); break;
       case 'setup-next':
         var nm = document.getElementById('biz-name');
         if (nm) ui.setup.name = nm.value;
@@ -752,6 +755,8 @@
       if (again && active) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
       return;
     }
+    if (el.id === 'biz-name') { ui.setup.name = el.value; return; }
+    if (el.id === 'owner-pin') { ui.setup.pin = el.value; return; }
     if (el.id === 'discount') { ui.discount = el.value; }
     if (el.id === 'table-no') { ui.table = el.value; }
     if (el.id === 'exp-label') { ui.expense.label = el.value; }
